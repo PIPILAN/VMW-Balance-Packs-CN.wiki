@@ -1,65 +1,67 @@
-I will be writing this very, very basic "explanation" about how to use the VMW BalancePacks because I see a lot of people asking about it. Before I get into it, I will warn you that the Balance Packs (as of the first released alpha) have very limited functionality.
+本WIKI是对维克的现代战争模组平衡包功能的基本阐释，但是平衡包所能做到的功能非常有限
 
 ---
-You will not be able to use anything other than:
-- `enabled`: whether or not the gun should be enabled.
-- `recoil`: the gun's recoil.
-- `damage`: how much damage the gun deals.
-Things such as FireRate， GravityVelocity， PelletsPerShot， MaxShots, etc. are still only available by using PWEM with VMW 2.0. I will not be updating PWEM to version 3.0 as of right now, so please, don't ask me about it!
----
-So, how do I get started?
+可用参数调整内容：
+- `enabled`：使用启用此武器
+- `recoil`：枪械后坐力
+- `damage`：枪械的伤害
 
-You first want to ensure that you have the example template generated. To do that, start your game, go into single-player 分支和 run the command `/balancepack`. What this will do is generate a file in the directory `%appdata%/.minecraft/balancepacks/default_pack.json`
-
-What is this file? The default_pack.json file is your 'example', or 'template' balancepack file. Go ahead and have a read over it! You should start to understand how this works.
+而像开火速率、子弹下坠、每发子弹弹丸数、最大射击数等等只能使用VWM 2.0及拓展模组PWEM进行调整
 
 ---
-The default pack should look something like this:
+所以，我们开始吧！
+
+首先确保你生成了演示模板。启动游戏后进入单人游戏，然后使用指令 `/balancepack`就会在路径`%appdata%/.minecraft/balancepacks/default_pack.json`中生成默认模板文件。
+
+---
+
+**模板文件解析如下：**
+
 ```
 {
-  "packName": "default",
+  "packName": "default", //包名
   "version": "1.0",
   "packManagerVersion": "1.0",
   "globalParameters": {
-    "damageMultiplier": 1.0,
-    "recoilMultiplier": 1.0
+    "damageMultiplier": 1.0, //伤害倍率
+    "recoilMultiplier": 1.0 //后座率倍率
   },
   "gunConfigurations": [
     {
-      "name": "exampleWeapon",
-      "enabled": true,
-      "damage": 8.0,
-      "recoil": 1.0
+      "name": "exampleWeapon", //示例武器
+      "enabled": true, //是否启用此武器
+      "damage": 8.0, //伤害
+      "recoil": 1.0 //后坐力
     }
   ],
   "categoryConfigurations": [
     {
-      "group": "LONG_RANGE_RIFLES",
+      "group": "LONG_RANGE_RIFLES",  //远程步枪
       "damageMultiplier": 1.0,
       "recoilMultiplier": 1.0
     },
     {
-      "group": "SHOTGUN",
+      "group": "SHOTGUN", //霰弹枪
       "damageMultiplier": 1.0,
       "recoilMultiplier": 1.0
     },
     {
-      "group": "HEAVY",
+      "group": "HEAVY", //重型武器
       "damageMultiplier": 1.0,
       "recoilMultiplier": 1.0
     },
     {
-      "group": "RIFLES",
+      "group": "RIFLES", //步枪
       "damageMultiplier": 1.0,
       "recoilMultiplier": 1.0
     },
     {
-      "group": "NONE",
+      "group": "NONE", //无
       "damageMultiplier": 1.0,
       "recoilMultiplier": 1.0
     },
     {
-      "group": "SIDEARM",
+      "group": "SIDEARM", //随身武器
       "damageMultiplier": 1.0,
       "recoilMultiplier": 1.0
     }
